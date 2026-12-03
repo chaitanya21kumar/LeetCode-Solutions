@@ -9,28 +9,21 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
-
 class Solution {
 public:
-    int dfs(TreeNode* root, int num) {
-
-        if (root == nullptr) {
-            return 0;
+    int f(TreeNode* root,int v){
+        if(root==NULL) return 0;
+        v=v*2 + root->val;
+        if(root->left==NULL && root->right==NULL){
+            return v;
         }
-
-        num = num * 2 + root->val;
-
-        if (root->left == nullptr && root->right == nullptr) {
-            return num;
-        }
-
-        int l = dfs(root->left, num);
-        int r = dfs(root->right, num);
-
-        return l + r;
+        int l=f(root->left,v);
+        int r=f(root->right,v);
+        return l+r;
     }
-
     int sumRootToLeaf(TreeNode* root) {
-        return dfs(root, 0);
+
+        return f(root,0);
+        
     }
 };
